@@ -1,8 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const cors = require('cors');
-const session = require('express-session'); // Add this import
-const passport = require('passport'); // Add this import
+const session = require('express-session'); 
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
@@ -18,7 +17,7 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors({
-    origin: 'http://localhost:3000',
+    origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
     credentials: true
 }));
 app.use(bodyParser.json());
@@ -34,9 +33,9 @@ app.use(session({
   }
 }));
 
-// Initialize Passport
-app.use(passport.initialize());
-app.use(passport.session());
+// // Initialize Passport
+// app.use(passport.initialize());
+// app.use(passport.session());
 
 // Database setup
 const sequelize = new Sequelize({
