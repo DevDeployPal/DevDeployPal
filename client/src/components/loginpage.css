@@ -11,27 +11,28 @@
 .browser-window {
   width: 100%;
   max-width: 900px;
-  border: 3px solid #adddce;
+  border: 3px solid pink;
   border-radius: 8px;
   background-color: #ffffff;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
 .browser-header {
-  background-color: #e0f2f1;
+  background-color: hotpink;
   padding: 10px;
-  border-bottom: 3px solid #adddce;
+  border-bottom: 3px solid pink;
 }
 
 .dots {
   display: flex;
   gap: 6px;
+  color: pink;
 }
 
 .dot {
   height: 12px;
   width: 12px;
-  background-color: #b2dfdb;
+  background-color: #ffc0cb;
   border-radius: 50%;
 }
 
@@ -59,7 +60,7 @@
 }
 
 .login-button {
-  background-color: #2979ff;
+  background-color: #1358ce;
   color: white;
   border: none;
   padding: 1rem 2rem;
@@ -71,5 +72,5 @@
 }
 
 .login-button:hover {
-  background-color: #1c65e6;
+  background-color: #6396ee;
 }

@@ -19,18 +19,18 @@ module.exports = (sequelize) => {
         type: DataTypes.ENUM('success', 'failure', 'processing'),
         allowNull: false,
     },
-    aiFeedback: {
-        type: DataTypes.TEXT,
-        allowNull: true,
+    deployedAt: {
+      type: DataTypes.DATE,
+      allowNull: false
     },
-    deployTime: {
-        type: DataTypes.DATE,
-        allowNull: false,
-    },  
+    aiFeedback: {
+      type: DataTypes.TEXT,
+      allowNull: true
+    },
     moodRating: {
-        type: DataTypes.STRING,
-        allowNull: true,
+      type: DataTypes.STRING,
+      allowNull: true
     }
-});
+  });
     return Deployment;
 };
