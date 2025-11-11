@@ -126,9 +126,19 @@ app.get('/api/dashboard/fortune', async (req, res) => {
     }
 });
 
+const path = require('path');
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Serve React client build
+app.use(express.static(path.join(__dirname, '../client/build')));
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
+});
 
 // Start the server
 app.listen(PORT, () => {

@@ -1,19 +1,23 @@
-FROM node:18-alpine
+# Stage 1: Build React client
+FROM node:20-alpine AS client-build
+WORKDIR /client
+COPY ../client/package*.json ./
+RUN npm ci
+COPY ../client ./
+RUN npm run build
 
-# Set the working directory
+# Stage 2: Production server + static assets
+FROM node:20-alpine
 WORKDIR /usr/src/app
-
-# Copy package.json and package-lock.json
+# Server dependencies
 COPY package*.json ./
-
-# Install dependencies
-RUN npm install
-
-# Copy the rest of the application code
+RUN npm ci --omit=dev
+# Copy server source
 COPY . .
-
-# Expose the port the app runs on
+# Copy built React assets into ./public
+COPY --from=client-build /client/build ./public
+ENV NODE_ENV=production
+ENV PORT=5000
+# SQLite path will be ./data/database.sqlite (persisted via mounted disk)
 EXPOSE 5000
-
-# Command to run the application
 CMD ["node", "index.js"]

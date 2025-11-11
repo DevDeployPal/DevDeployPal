@@ -3,7 +3,7 @@ services:
     name: devdeploypal
     runtime: docker
     rootDir: server
-    dockerfilePath: server/Dockerfile
+    dockerfilePath: Dockerfile
     plan: starter
     disk:
       name: data
@@ -12,10 +12,10 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: OPENAI_API_KEY
-        sync: false
       - key: SESSION_SECRET
         generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
       - key: GITHUB_CLIENT_ID
         sync: false
       - key: GITHUB_CLIENT_SECRET
