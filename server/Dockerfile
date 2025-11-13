@@ -1,23 +1,33 @@
-# Stage 1: Build React client
-FROM node:20-alpine AS client-build
-WORKDIR /client
-COPY ../client/package*.json ./
+# Multi-stage build for server with React frontend
+FROM node:20-alpine AS builder
+WORKDIR /app
+
+# Copy and build client
+COPY ../client/package*.json ../client/
+WORKDIR /app/client
 RUN npm ci
-COPY ../client ./
+COPY ../client/ .
 RUN npm run build
 
-# Stage 2: Production server + static assets
+# Production server
 FROM node:20-alpine
 WORKDIR /usr/src/app
-# Server dependencies
+
+# Install server dependencies
 COPY package*.json ./
 RUN npm ci --omit=dev
+
 # Copy server source
 COPY . .
-# Copy built React assets into ./public
-COPY --from=client-build /client/build ./public
+
+# Copy built React assets
+COPY --from=builder /app/client/build ./public
+
+# Create data directory for SQLite
+RUN mkdir -p ./data
+
 ENV NODE_ENV=production
 ENV PORT=5000
-# SQLite path will be ./data/database.sqlite (persisted via mounted disk)
+
 EXPOSE 5000
 CMD ["node", "index.js"]
