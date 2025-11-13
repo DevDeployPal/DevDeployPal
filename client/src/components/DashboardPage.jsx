@@ -17,9 +17,8 @@ const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
   const fetchUserData = async () => {
     try {
-      const response = await fetch(`${API}/api/auth/user`, {
-      });
-      if(response.ok) setUser(await response.json());
+      const response = await fetch(`${API}/api/auth/user`, { credentials: 'include' });
+      if (response.ok) setUser(await response.json());
     } catch (error) {
       console.error('Error fetching user data:', error);
     }
@@ -28,11 +27,10 @@ const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
   const fetchDashboardData = async () => {
     try {
       // Fetch deployments
-      const deploymentsResponse = await fetch(`${API}/api/deployments`, {
-        credentials: 'include'
-      });
-      const deploymentsData = await deploymentsResponse.json(); 
-      setDeployments(await  deploymentsData.deployments);
+      const deploymentsResponse = await fetch(`${API}/api/deployments`, { credentials: 'include' });
+      const deploymentsData = await deploymentsResponse.json();
+      // API returns array directly, not { deployments: [...] }
+      setDeployments(deploymentsData);
       // Fetch mood
       const moodResponse = await fetch(`${API}/api/dashboard/mood`, {
         credentials: 'include'
@@ -90,7 +88,7 @@ const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
         <h1 className="logo">DevDeployPal</h1>
         <div className="user-section">
           {user && <span className="user-name">Welcome, {user.username || user.displayName}!</span>}
-          <span className="user-icon">👤</span>
+          <span className="user-icon">💁🏾‍♀️</span>
           <button className="logout-button" onClick={handleLogout}>Logout</button>
         </div>
       </header>
@@ -108,9 +106,14 @@ const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
                 <div className="col-feedback">AI Feedback</div>
               </div>
               {deployments.map((deploy, index) => (
-                <div key={index} className="table-row">
+                <div 
+                  key={index} 
+                  className="table-row"
+                  onClick={() => deploy.repoUrl && window.open(deploy.repoUrl, '_blank')}
+                  style={{ cursor: deploy.repoUrl ? 'pointer' : 'default' }}
+                >
                   <div className="col-timestamp">
-                    <div className="repo-name">{deploy.repoName}</div>
+                    <div className="repo-name">{deploy.repoName} 🔗</div>
                     <div className="commit-message">{deploy.commitMessage}</div>
                     <div className="timestamp">{formatDate(deploy.deployedAt)}</div>
                   </div>
