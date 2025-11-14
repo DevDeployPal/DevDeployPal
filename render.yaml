@@ -2,8 +2,7 @@ services:
   - type: web
     name: devdeploypal
     runtime: docker
-    dockerfilePath: server/Dockerfile
-    dockerContext: .
+    dockerfilePath: Dockerfile
     plan: starter
     disk:
       name: data
