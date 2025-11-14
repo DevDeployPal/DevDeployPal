@@ -7,7 +7,7 @@ require('dotenv').config();
 
 // Import services and routes
 const AIService = require('./services/aiService');
-const GitHubService = require('./services/GithubService'); 
+const GitHubService = require('./services/githubService'); 
 const authRoutes = require('./routes/authRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 
