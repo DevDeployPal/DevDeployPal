@@ -1,0 +1,16 @@
+{
+  "testEnvironment": "node",
+  "coveragePathIgnorePatterns": [
+    "/node_modules/",
+    "/data/"
+  ],
+  "testMatch": [
+    "**/tests/**/*.test.js"
+  ],
+  "collectCoverageFrom": [
+    "routes/**/*.js",
+    "services/**/*.js",
+    "models/**/*.js",
+    "!node_modules/**"
+  ]
+}
