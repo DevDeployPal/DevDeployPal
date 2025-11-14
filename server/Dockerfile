@@ -3,10 +3,10 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # Copy and build client
-COPY ../client/package*.json ../client/
+COPY client/package*.json ./client/
 WORKDIR /app/client
 RUN npm ci
-COPY ../client/ .
+COPY client/ ./
 RUN npm run build
 
 # Production server
@@ -14,11 +14,11 @@ FROM node:20-alpine
 WORKDIR /usr/src/app
 
 # Install server dependencies
-COPY package*.json ./
+COPY server/package*.json ./
 RUN npm ci --omit=dev
 
 # Copy server source
-COPY . .
+COPY server/ ./
 
 # Copy built React assets
 COPY --from=builder /app/client/build ./public
