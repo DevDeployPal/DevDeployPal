@@ -1,11 +1,20 @@
 const OpenAI = require('openai');
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+// Only initialize OpenAI if API key is available
+let openai = null;
+if (process.env.OPENAI_API_KEY) {
+  openai = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY,
+  });
+}
 
 class AIService {
   static async generateDeploymentFeedback(commitMessage, status, deployTime) {
+    // Return fallback if OpenAI is not configured
+    if (!openai) {
+      return this.getFallbackFeedback(status);
+    }
+    
     try {
       const prompt = `
         Based on this deployment information:
@@ -32,6 +41,11 @@ class AIService {
   }
 
   static async generateCodeMood(commitMessages) {
+    // Return default if OpenAI is not configured
+    if (!openai) {
+      return "coding in the zone";
+    }
+    
     try {
       const prompt = `
         Based on these recent commit messages: ${commitMessages.join(', ')}
@@ -57,6 +71,11 @@ class AIService {
   }
 
   static async generateFortuneCookie() {
+    // Return default if OpenAI is not configured
+    if (!openai) {
+      return "Success will come to those who deploy often 🥠";
+    }
+    
     try {
       const prompt = `
         Generate a short, witty fortune cookie message about software deployment and development.
