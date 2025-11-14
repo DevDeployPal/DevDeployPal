@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import './DashboardPage.css';
 
 const DashboardPage = () => {
@@ -8,23 +8,18 @@ const DashboardPage = () => {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
 
-  useEffect(() => {
-    fetchDashboardData();
-    fetchUserData();
-  }, []);
+  const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
-
-  const fetchUserData = async () => {
+  const fetchUserData = useCallback(async () => {
     try {
       const response = await fetch(`${API}/api/auth/user`, { credentials: 'include' });
       if (response.ok) setUser(await response.json());
     } catch (error) {
       console.error('Error fetching user data:', error);
     }
-  };
+  }, [API]);
 
-  const fetchDashboardData = async () => {
+  const fetchDashboardData = useCallback(async () => {
     try {
       // Fetch deployments
       const deploymentsResponse = await fetch(`${API}/api/deployments`, { credentials: 'include' });
@@ -48,7 +43,12 @@ const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
       console.error('Error fetching dashboard data:', error);
       setLoading(false);
     }
-  };
+  }, [API]);
+
+  useEffect(() => {
+    fetchDashboardData();
+    fetchUserData();
+  }, [fetchDashboardData, fetchUserData]);
 
   const handleLogout = async () => {
     try {
