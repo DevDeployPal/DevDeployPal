@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: devdeploypal
+    runtime: docker
+    rootDir: server
+    dockerfilePath: Dockerfile
+    plan: starter
+    disk:
+      name: data
+      mountPath: /usr/src/app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false

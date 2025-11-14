@@ -1,0 +1,340 @@
+.dashboard-container {
+  background: linear-gradient(135deg, #ff69b4 0%5 100%);
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'Tangerine', serif;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: rgba(255, 20, 147, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid rgba(255, 105, 180, 0.8);
+  box-shadow: 0 4px 25px rgba(255, 20, 147, 0.4);
+}
+
+.logo {
+  font-size: 2.2rem;
+  font-weight: 900;
+  background:  white;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+  letter-spacing: 2px;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-icon {
+  font-size: 1.5rem;
+}
+
+.logout-button {
+  background: linear-gradient(45deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border: 2px solid #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.logout-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+  background: linear-gradient(45deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.dashboard-main {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(255, 20, 147, 0.3);
+  border: 3px solid rgba(255, 105, 180, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(255, 20, 147, 0.5);
+  border-color: #ff1493;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #ff1493;
+  border-bottom: 3px solid #ff69b4;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.no-deployments {
+  text-align: center;
+  color: #333;
+  font-style: italic;
+  padding: 2rem;
+  background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 100%);
+  border-radius: 15px;
+  border: 3px dashed #ff1493;
+  font-weight: 600;
+}
+.deployments-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 3fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+  border-radius: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 3fr;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.table-row:hover {
+  background: rgba(255, 105, 180, 0.15);
+  border-color: #ff69b4;
+  transform: translateX(5px);
+}
+
+.repo-name {
+  font-weight: 700;
+  color: #ff1493;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.timestamp {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status-badge.success {
+  background: linear-gradient(135deg, #98fb98 0%, #90ee90 100%);
+  color: #155724;
+  border: 2px solid #2ecc71;
+  font-weight: 700;
+}
+
+.status-badge.failed {
+  background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+  color: #8b0000;
+  border: 2px solid #ff1493;
+  font-weight: 700;
+}
+
+.status-badge.pending {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffd700 100%);
+  color: #856404;
+  border: 2px solid #ffa500;
+  font-weight: 700;
+}
+
+.col-feedback {
+  color: #4a5568;
+  font-style: italic;
+}
+
+.action-button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border: 2px solid #fff;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.action-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+  background: linear-gradient(45deg, #ff69b4 0%, #ff1493 100%);
+}
+
+.action-button.secondary {
+  background: linear-gradient(45deg, #ff69b4 0%, #ffc0cb 100%);
+  border-color: #ff1493;
+}
+
+.funny-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.mood-card, .fortune-card {
+  text-align: center;
+}
+
+.mood-card h3, .fortune-card h3 {
+  color: #4a5568;
+  margin-bottom: 1rem;
+}
+
+.mood-text, .fortune-text {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #333;
+  background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 100%);
+  padding: 1rem;
+  border-radius: 15px;
+  border-left: 5px solid #f081bc;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .table-header, .table-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .funny-features {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-main {
+    padding: 1rem;
+  }
+}
+
+/* Add these styles to your existing DashboardPage.css */
+
+.user-name {
+  font-weight: 700;
+  color: #fff;
+  margin-right: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.commit-message {
+  font-size: 0.8rem;
+  color: #718096;
+  font-style: italic;
+  margin-bottom: 0.25rem;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repo-name {
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.1rem;
+}
+
+.status-badge.failure {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.status-badge.processing {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+
+@media (max-width: 768px) {
+  .table-header, .table-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .table-header > div, .table-row > div {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+  }
+  
+  .table-header > div:last-child, .table-row > div:last-child {
+    border-bottom: none;
+  }
+  
+  .commit-message {
+    max-width: none;
+    white-space: normal;
+  }
+}
+
+.logout-button.fixed {
+  position: fixed;
+  top: 12px;
+  right: 20px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  background: linear-gradient(45deg,#ff7eb9,#ff65a3);
+  box-shadow: 0 4px 14px rgba(255,101,163,0.35);
+  z-index: 1000;
+}
+
+.logout-button.fixed:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255,101,163,0.45);
+}
