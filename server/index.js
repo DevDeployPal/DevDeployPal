@@ -2,6 +2,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const session = require('express-session'); 
+const passport = require('passport');
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
@@ -16,10 +17,9 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-// In production, allow same origin (Render serves from same domain)
-// In development, allow localhost:3000
+
 const corsOrigin = process.env.NODE_ENV === 'production' 
-    ? true  // Allow same origin in production
+     ?   true  // Allow same origin in production
     : 'http://localhost:3000';  // Allow React dev server in development
 
 app.use(cors({
@@ -34,14 +34,14 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   cookie: { 
-    secure: false, // Set to true if using HTTPS
+    secure: process.env.NODE_ENV === 'production', // Use secure cookies in production
     maxAge: 24 * 60 * 60 * 1000 // 24 hours
   }
 }));
 
-// // Initialize Passport
-// app.use(passport.initialize());
-// app.use(passport.session());
+// Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
 
 // Database setup
 const sequelize = new Sequelize({
