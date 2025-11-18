@@ -16,8 +16,14 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
+// In production, allow same origin (Render serves from same domain)
+// In development, allow localhost:3000
+const corsOrigin = process.env.NODE_ENV === 'production' 
+    ? true  // Allow same origin in production
+    : 'http://localhost:3000';  // Allow React dev server in development
+
 app.use(cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+    origin: corsOrigin,
     credentials: true
 }));
 app.use(bodyParser.json());
@@ -132,12 +138,23 @@ const path = require('path');
 app.use('/api/auth', authRoutes);
 app.use('/api/projects', projectRoutes);
 
-app.use(express.static(path.join(__dirname, 'public')));
-
 // Serve React client build
-app.use(express.static(path.join(__dirname, '../client/build')));
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
+// In production (Docker), build is in ./public
+// In development, build is in ../client/build
+const clientBuildPath = process.env.NODE_ENV === 'production' 
+    ? path.join(__dirname, 'public')
+    : path.join(__dirname, '../client/build');
+
+console.log(`Serving static files from: ${clientBuildPath}`);
+console.log(`Environment: ${process.env.NODE_ENV}`);
+
+app.use(express.static(clientBuildPath));
+
+// Catch-all route to serve React app for any non-API routes
+app.get(/^(?!\/api).*/, (req, res) => {
+    const indexPath = path.join(clientBuildPath, 'index.html');
+    console.log(`Serving index.html from: ${indexPath}`);
+    res.sendFile(indexPath);
 });
 
 // Start the server
