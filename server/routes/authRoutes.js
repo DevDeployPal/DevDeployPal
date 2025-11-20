@@ -41,7 +41,7 @@ router.get('/github/callback',
   passport.authenticate('github', { failureRedirect: '/' }),
   (req, res) => {
     // Successful authentication, redirect to dashboard
-    res.redirect('/');
+    res.redirect('/dashboard');
   }
 );
 

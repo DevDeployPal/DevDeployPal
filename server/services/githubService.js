@@ -52,6 +52,7 @@ class GitHubService {
           for (const run of workflowsResponse.data.workflow_runs) {
             deployments.push({
               repoName: repo.name,
+              repoUrl: repo.html_url,
               commitMessage: commitsResponse.data[0]?.commit.message || 'No commit message',
               status: this.mapWorkflowStatus(run.conclusion),
               deployedAt: new Date(run.updated_at),

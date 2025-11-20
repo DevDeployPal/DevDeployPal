@@ -104,6 +104,8 @@ const DashboardPage = () => {
                 <div className="col-timestamp">Repository / Timestamp</div>
                 <div className="col-status">Status</div>
                 <div className="col-feedback">AI Feedback</div>
+                <div className="col-mood">Mood of the Code</div>
+                <div className="col-fortune">Fortune Cookie</div>
               </div>
               {deployments.map((deploy, index) => (
                 <div 
@@ -124,6 +126,12 @@ const DashboardPage = () => {
                   </div>
                   <div className="col-feedback">
                     {deploy.aiFeedback || 'Generating feedback...'}
+                  </div>
+                  <div className="col-mood">
+                    "{deploy.mood || mood}" 😊
+                  </div>
+                  <div className="col-fortune">
+                    {deploy.fortune || fortune}
                   </div>
                 </div>
               ))}
@@ -146,17 +154,6 @@ const DashboardPage = () => {
             🔄 Refresh Data
           </button>
         </section>
-
-        <div className="funny-features">
-          <section className="card mood-card">
-            <h3>Mood of the Code</h3>
-            <p className="mood-text">"{mood}" 😊</p>
-          </section>
-          <section className="card fortune-card">
-            <h3>Deployment Fortune Cookie</h3>
-            <p className="fortune-text">{fortune}</p>
-          </section>
-        </div>
       </main>
     </div>
   );
