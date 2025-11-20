@@ -78,6 +78,33 @@ app.get('/api/deployments', async (req, res) => {
         // Store/update in database and generate AI feedback
         const deploymentsWithAI = [];
         
+        // Random mood and fortune generators
+        const moods = [
+            "coding in the zone",
+            "vibing with the commits",
+            "feeling productive",
+            "debugging vibes",
+            "smooth sailing",
+            "ready to deploy",
+            "caffeine-powered",
+            "late night coding energy",
+            "pushing code confidently",
+            "merge conflict survivor"
+        ];
+        
+        const fortunes = [
+            "Success will come to those who deploy often 🥠",
+            "Your next commit will be bug-free ✨",
+            "A merge conflict avoided is a merge conflict earned 🎯",
+            "Code reviews bring wisdom and patience 📚",
+            "Your deployment will inspire others 🌟",
+            "The staging environment is your friend 🤝",
+            "Git push with confidence, the tests will pass 💪",
+            "Smooth deploys are in your future 🚀",
+            "Your code will run flawlessly in production 💎",
+            "Documentation you write today saves hours tomorrow 📝"
+        ];
+        
         for (const deployment of githubDeployments) {
             // Generate AI feedback
             const aiFeedback = await AIService.generateDeploymentFeedback(
@@ -85,6 +112,10 @@ app.get('/api/deployments', async (req, res) => {
                 deployment.status,
                 deployment.deployedAt
             );
+            
+            // Generate random mood and fortune for variety
+            const mood = moods[Math.floor(Math.random() * moods.length)];
+            const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
 
             // Store in database (upsert)
             const [dbDeployment, created] = await Deployment.findOrCreate({
@@ -100,7 +131,9 @@ app.get('/api/deployments', async (req, res) => {
 
             deploymentsWithAI.push({
                 ...deployment,
-                aiFeedback: dbDeployment.aiFeedback
+                aiFeedback: dbDeployment.aiFeedback,
+                mood: mood,
+                fortune: fortune
             });
         }
 
