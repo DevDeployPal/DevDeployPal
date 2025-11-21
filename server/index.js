@@ -183,7 +183,7 @@ console.log(`Environment: ${process.env.NODE_ENV}`);
 
 app.use(express.static(clientBuildPath));
 
-// Catch-all route to serve React app for any non-API routes
+ // Catch-all route to serve React app for any non-API routes
 app.get(/^(?!\/api).*/, (req, res) => {
     const indexPath = path.join(clientBuildPath, 'index.html');
     console.log(`Serving index.html from: ${indexPath}`);
