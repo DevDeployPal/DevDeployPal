@@ -7,31 +7,27 @@
 </p>
 
 <p align="center">
-  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
-  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
-  <img alt="Express.js" src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white"/>
-  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white"/>
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
-  <img alt="GitHub OAuth" src="https://img.shields.io/badge/GitHub_OAuth-181717?style=for-the-badge&logo=github&logoColor=white"/>
+ NODE.JS, React, Express.Js, SQLite, Docker, GitHub OAuth
 </p>
 
 ---
 
-## ✨ Features
+## Tech Stack
 
-### 🎨 Beautiful UI Design
+
+### Beautiful UI Design
 - **Pink & Black Theme:** Eye-catching bubble-styled design with light pink banner and black background
 - **Custom Typography:** New Century Schoolbook font for a clean, professional look
 - **Responsive Design:** Fully responsive layout that adapts to desktop, tablet, and mobile screens
 - **Bubble Font Header:** Bold "DevDeployPal" logo with 3D shadow effects and rounded styling
 
-### 🔐 Authentication
+###  Authentication
 - **GitHub OAuth Integration:** Secure login via GitHub using Passport.js and passport-github2
 - **Session Management:** Persistent user sessions with Express session middleware
 - **Protected Routes:** Authentication-based routing with automatic redirects
 - **Dynamic Callback URLs:** Environment-aware OAuth configuration for local and production deployments
 
-### 📊 Dashboard Features
+###  Dashboard Features
 - **Recent Deployments Table:** 5-column comprehensive view showing:
   - Repository name with clickable GitHub links
   - Deployment status badges (success, failed, pending)
