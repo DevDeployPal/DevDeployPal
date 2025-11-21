@@ -11,16 +11,6 @@
 </p>
 
 ---
-
-## Tech Stack
-
-
-### Beautiful UI Design
-- **Pink & Black Theme:** Eye-catching bubble-styled design with light pink banner and black background
-- **Custom Typography:** New Century Schoolbook font for a clean, professional look
-- **Responsive Design:** Fully responsive layout that adapts to desktop, tablet, and mobile screens
-- **Bubble Font Header:** Bold "DevDeployPal" logo with 3D shadow effects and rounded styling
-
 ###  Authentication
 - **GitHub OAuth Integration:** Secure login via GitHub using Passport.js and passport-github2
 - **Session Management:** Persistent user sessions with Express session middleware
@@ -265,26 +255,5 @@ DevDeployPal/
 ```
 
 ---
-
-## 🎨 Design Features
-
-### Color Palette
-- **Primary:** Light Pink (`#ffc0cb`)
-- **Accent:** Hot Pink (`#ff1493`)
-- **Background:** Black (`#000`)
-- **Text:** Black on white cards, white on pink header
-
-### Typography
-- **Body:** New Century Schoolbook, TeX Gyre Schola, serif
-- **Logo:** Arial Black with bubble effect and 3D shadow
-- **Buttons:** Bold, uppercase with letter spacing
-
-### Interactive Elements
-- Hover effects on table rows
-- Clickable deployment rows linking to GitHub repos
-- Smooth transitions and animations
-- 3D button shadows with offset on hover
-
-
 
 - Everyone loves pink and coding! 💖
