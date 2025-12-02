@@ -30,6 +30,11 @@ module.exports = (sequelize) => {
     moodRating: {
       type: DataTypes.STRING,
       allowNull: true
+    },
+    userId: {
+      type: DataTypes.STRING,
+      allowNull: true,
+      comment: 'GitHub user ID of the deployment owner'
     }
   });
     return Deployment;

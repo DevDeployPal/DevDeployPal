@@ -4,6 +4,7 @@ import './loginpage.css';
 const LoginPage = () => {
   const handleLogin = () => {
     const api = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+    // Server-side prompt parameter forces GitHub to show login selection
     window.location.href = `${api}/api/auth/github`;
   };
     return (

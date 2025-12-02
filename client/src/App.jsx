@@ -13,8 +13,14 @@ function App() {
     // Check if user is authenticated
     const checkAuth = async () => {
       try {
-        const response = await fetch(`${API}/api/auth/user`, { 
-          credentials: 'include' 
+        // Add timestamp to prevent caching
+        const response = await fetch(`${API}/api/auth/user?t=${Date.now()}`, { 
+          credentials: 'include',
+          cache: 'no-cache',
+          headers: {
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
+          }
         });
         setIsAuthenticated(response.ok);
       } catch (error) {

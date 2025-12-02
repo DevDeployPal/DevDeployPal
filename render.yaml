@@ -19,3 +19,9 @@ services:
         sync: false
       - key: GITHUB_CLIENT_SECRET
         sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_USERNAME
+        value: DevDeployPal
+      - key: ADMIN_GITHUB_USERNAMES
+        value: DevDeployPal
