@@ -1,4 +1,5 @@
 {
   "jest.runMode": "on-demand",
-  "jest.rootPath": "server"
+  "jest.rootPath": "server",
+  "postman.settings.dotenv-detection-notification-visibility": false
 }
