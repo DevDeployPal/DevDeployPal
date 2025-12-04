@@ -27,8 +27,8 @@ const DashboardPage = () => {
 
   const fetchDashboardData = useCallback(async () => {
     try {
-      // Fetch deployments
-      const deploymentsResponse = await fetch(`${API}/api/deployments`, { credentials: 'include' });
+      // Fetch deployments from the new dashboard endpoint
+      const deploymentsResponse = await fetch(`${API}/api/dashboard/deployments`, { credentials: 'include' });
       const deploymentsData = await deploymentsResponse.json();
       // API returns array directly, not { deployments: [...] }
       setDeployments(deploymentsData);
