@@ -12,11 +12,15 @@
 
 ---
 
-###  Authentication
+###  Authentication & Authorization
 - **GitHub OAuth Integration:** Secure login via GitHub using Passport.js and passport-github2
 - **Session Management:** Persistent user sessions with Express session middleware
 - **Protected Routes:** Authentication-based routing with automatic redirects
 - **Dynamic Callback URLs:** Environment-aware OAuth configuration for local and production deployments
+- **Role-Based Access Control:** User and admin roles with different permission levels
+- **User Model:** Database tracking of users with GitHub ID, username, email, role, and last login
+- **Resource Ownership:** Users can only access and modify their own deployments
+- **Admin Privileges:** Admins have full access to all resources and admin-only endpoints
 
 ###  Dashboard Features
 - **Recent Deployments Table:** 5-column comprehensive view showing:
@@ -37,7 +41,8 @@
 
 ### Data Management
 - **SQLite Database:** Lightweight, persistent storage with Sequelize ORM
-- **Deployment Tracking:** Stores repository names, commit messages, timestamps, and AI feedback
+- **Deployment Tracking:** Stores repository names, commit messages, timestamps, AI feedback, and user ownership
+- **User Management:** Tracks user accounts, roles, activity status, and login history
 - **GitHub Integration:** Fetches deployment data from GitHub Actions workflows
 - **Automatic Syncing:** Database automatically syncs and creates tables on startup
 
@@ -55,6 +60,27 @@
 ### Backend (`/server`)
 -   **Express Server:** RESTful API with organized route structure
 -   **Passport Authentication:** GitHub OAuth 2.0 implementation with session management
+-   **Database Layer:** SQLite with Sequelize ORM, Deployment and User models
+-   **GitHub Service:** Integration with GitHub API to fetch repositories and Actions data
+-   **AI Service:** OpenAI integration with fallback messages (optional API key)
+-   **Dynamic Content Generation:** Random mood and fortune generators for variety
+-   **CORS Configuration:** Environment-aware CORS settings for local and production
+-   **Security Middleware:** Rate limiting, helmet security headers, input sanitization, and security logging
+-   **Authorization Middleware:** Authentication checks, admin verification, and resource ownership validation
+-   **API Endpoints:**
+    - `/api/auth/github` - GitHub OAuth login
+    - `/api/auth/github/callback` - OAuth callback handler
+    - `/api/auth/user` - Get current authenticated user
+    - `/api/auth/logout` - User logout
+    - `/api/auth/admin/promote/:userId` - Promote user to admin (admin only)
+    - `/api/auth/admin/users` - List all users (admin only)
+    - `/api/dashboard/deployments` - Fetch user's deployments with AI insights (authenticated)
+    - `/api/dashboard/mood` - Get code mood (authenticated)
+    - `/api/dashboard/fortune` - Get fortune cookie (authenticated)
+    - `/api/deployments` - Get deployments (authenticated, users see own, admins see all)
+    - `/api/deployments/:id` - Get, update, or delete specific deployment (owner or admin only)
+    - `/api/admin/stats` - Get deployment statistics (admin only)
+    - `/api/admin/deployments/:id` - Delete any deployment (admin only) session management
 -   **Database Layer:** SQLite with Sequelize ORM and Deployment model
 -   **GitHub Service:** Integration with GitHub API to fetch repositories and Actions data
 -   **AI Service:** OpenAI integration with fallback messages (optional API key)
@@ -69,11 +95,14 @@
     - `/api/dashboard/mood` - Get code mood (legacy endpoint)
     - `/api/dashboard/fortune` - Get fortune cookie (legacy endpoint)
 
-### DevOps & Containerization
--   **Multi-stage Dockerfile:** Optimized Docker builds for client and server
--   **Docker Compose:** Orchestration for local development environment
--   **Persistent Volumes:** SQLite database persistence across container restarts
--   **Production Build:** Static file serving for React production build
+###  Testing & CI/CD
+-   **Jest Test Suite:** 7 passing tests for server functionality
+-   **Supertest Integration:** API endpoint testing
+-   **GitHub Actions:** Enhanced CI/CD pipeline with security audit, testing, building, and deployment stages
+-   **Test Coverage:** Server routes, authentication, and project endpoints with coverage reporting
+-   **Security Audits:** Automated npm audit runs on both server and client dependencies
+-   **Continuous Deployment:** Automatic deployment to Render on successful merge to main branch
+-   **Dependabot:** Automated weekly dependency updates for npm packages, GitHub Actions, and Docker images
 -   **Environment Variables:** Configurable deployment settings
 -   **Render Deployment:** `render.yaml` configuration for cloud deployment
 
@@ -116,9 +145,14 @@ Create `server/.env`:
 GITHUB_CLIENT_ID=your_github_oauth_client_id
 GITHUB_CLIENT_SECRET=your_github_oauth_client_secret
 GITHUB_TOKEN=your_github_personal_access_token
+GITHUB_USERNAME=your_github_username
 SESSION_SECRET=your_random_session_secret_here
+NODE_ENV=development
 PORT=5000
 
+# Optional: For AI-powered features
+OPENAI_API_KEY=your_openai_api_key_here
+```
 # Optional: For AI-powered features
 OPENAI_API_KEY=your_openai_api_key_here
 ```
@@ -197,6 +231,16 @@ The app is configured for deployment on Render.com:
    - `GITHUB_CLIENT_ID`
    - `GITHUB_CLIENT_SECRET`
    - `GITHUB_TOKEN`
+   - `GITHUB_USERNAME`
+   - `SESSION_SECRET`
+   - `NODE_ENV=production`
+   - `OPENAI_API_KEY` (optional)
+5. Update your **GitHub OAuth App callback URL** to: `https://your-app.onrender.com/api/auth/github/callback`
+6. Add **GitHub Secret** for automatic deployment:
+   - Go to repository Settings > Secrets and variables > Actions
+   - Add `RENDER_DEPLOY_HOOK` with your Render deploy hook URL
+7. Deploy!UB_CLIENT_SECRET`
+   - `GITHUB_TOKEN`
    - `SESSION_SECRET`
    - `NODE_ENV=production`
 5. Update your **GitHub OAuth App callback URL** to: `https://your-app.onrender.com/api/auth/github/callback`
@@ -223,37 +267,110 @@ Tests include:
 
 ```
 DevDeployPal/
-├── client/                 # React frontend
+├── .github/
+│   ├── workflows/
+│   │   ├── ci-cd.yml          # Enhanced CI/CD pipeline
+│   │   ├── docker-image.yml   # Docker build workflow
+│   │   └── dependabot.yml     # Automated dependency updates
+│   └── .vscode/
+│       └── settings.json
+│
+├── client/                     # React frontend
+│   ├── build/                 # Production build output
+│   │   ├── static/
+│   │   │   ├── css/
+│   │   │   │   └── main.aee595e0.css
+│   │   │   └── js/
+│   │   │       ├── main.217b1084.js
+│   │   │       └── main.217b1084.js.LICENSE.txt
+│   │   ├── asset-manifest.json
+│   │   └── index.html
 │   ├── public/
+│   │   └── index.html
 │   ├── src/
-│   │   ├── components/    # React components
-│   │   │   ├── LoginPage.jsx
+│   │   ├── components/       # React components
 │   │   │   ├── DashboardPage.jsx
-│   │   │   └── *.css
-│   │   ├── App.jsx        # Main app with routing
-│   │   └── index.js       # Entry point
-│   ├── .env               # Client environment variables
+│   │   │   ├── DashboardPage.css
+│   │   │   ├── loginpage.jsx
+│   │   │   └── loginpage.css
+│   │   ├── App.jsx           # Main app with routing
+│   │   ├── index.js          # Entry point
+│   │   └── index.css
+│   ├── .env                   # Client environment variables
 │   └── package.json
 │
-├── server/                # Node.js backend
-│   ├── data/             # SQLite database
-│   ├── models/           # Sequelize models
-│   ├── routes/           # API routes
-│   │   ├── authRoutes.js
-│   │   └── projectRoutes.js
-│   ├── services/         # Business logic
-│   │   ├── aiService.js
-│   │   └── githubService.js
-│   ├── tests/            # Jest tests
-│   ├── .env              # Server environment variables
-│   ├── index.js          # Server entry point
+├── server/                     # Node.js backend
+│   ├── data/                  # SQLite database storage
+│   │   └── database.sqlite
+│   ├── middleware/            # Security and auth middleware
+│   │   ├── auth.js           # Authentication and authorization
+│   │   └── security.js       # Rate limiting, helmet, sanitization
+│   ├── models/                # Sequelize models
+│   │   ├── Deployment.js     # Deployment model with user ownership
+│   │   └── User.js           # User model with roles
+│   ├── routes/                # API routes
+│   │   ├── authRoutes.js     # Authentication and admin endpoints
+│   │   ├── database.js       # Database routes
+│   │   ├── deploymentRoutes.js  # Deployment CRUD with RBAC
+│   │   └── projectRoutes.js  # Project management
+│   ├── services/              # Business logic
+│   │   ├── aiService.js      # OpenAI integration
+│   │   └── githubService.js  # GitHub API integration
+│   ├── tests/                 # Jest test suite
+│   │   ├── auth.test.js
+│   │   ├── project.test.js
+│   │   └── server.test.js
+│   ├── .env                   # Server environment variables
+│   ├── Dockerfile             # Server Docker configuration
+│   ├── index.js               # Server entry point
+│   ├── jest.config.json       # Jest test configuration
 │   └── package.json
 │
-├── docker-compose.yml    # Docker orchestration
-├── Dockerfile            # Docker configuration
-├── render.yaml           # Render deployment config
-└── README.md             # This file
+├── .dockerignore
+├── .gitignore
+├── docker-compose.yml          # Docker orchestration
+├── Dockerfile                  # Main Docker configuration
+├── README.md                   # This file
+└── render.yaml                 # Render deployment config
 ```
+
+---
+
+## Admin Management
+
+The application supports role-based access control with two roles: user and admin.
+
+### Setting Up an Admin User
+
+By default, all users are created with the user role. To promote a user to admin:
+
+**Option 1: Direct Database Update**
+```sql
+UPDATE Users SET role = 'admin' WHERE githubId = 'YOUR_GITHUB_ID';
+```
+
+**Option 2: Using Admin API (requires existing admin)**
+```bash
+curl -X POST http://localhost:5000/api/auth/admin/promote/USER_ID \
+  -H "Cookie: connect.sid=ADMIN_SESSION_COOKIE"
+```
+
+### Admin Capabilities
+
+Admins have access to:
+- View all deployments from all users
+- Delete any deployment
+- View all registered users
+- Promote other users to admin
+- Access deployment statistics
+- Full CRUD operations on all resources
+
+Regular users can only:
+- View their own deployments
+- Create new deployments
+- Update their own deployments
+- Delete their own deployments
+
 
 ---
 
