@@ -1,4 +1,4 @@
-#  DevDeployPal 💁🏾‍♀️
+<h1 align="center">DevDeployPal 💁🏾‍♀️</h1>
 
 <p align="center">
   <strong>Your AI-powered deployment assistant with personality!</strong>
@@ -6,8 +6,9 @@
   Deploy projects with confidence, guided by smart automation, fun AI features, and a vibrant pink aesthetic.
 </p>
 
-<p align="center">
- ##  Technologies Used
+---
+
+##  Technologies Used
 
 - **Frontend:** React 19.0.0, React Router 7.1.1
 - **Backend:** Node.js 22.x, Express.js 4.21.2
@@ -329,32 +330,29 @@ DevDeployPal/
 └── render.yaml                 # Render deployment config
 ```
 
+---
+
+##  Security Features (OWASP Top 10 Protection)
+
+DevDeployPal implements comprehensive security measures including RBAC with role-based access control, secure session management with HttpOnly cookies, input validation and sanitization with express-validator, security-first architecture with Helmet.js headers (CSP, HSTS), automated Dependabot dependency updates with npm audit in CI/CD, GitHub OAuth 2.0 authentication with session store, signed commits and version-locked dependencies, security event logging with suspicious activity detection, and rate limiting on all API endpoints (100 req/15min general, 10 req/15min for auth) to protect against the OWASP Top 10 vulnerabilities.
+
+---
+
+##  Admin Management Capabilities
+
+Admins have access to:
+- View all deployments from all users
+- Delete any deployment
+- View all registered users
+- Promote other users to admin
+- Access deployment statistics
+- Full CRUD operations on all resources
+
 Regular users can only:
 - View their own deployments
 - Create new deployments
 - Update their own deployments
 - Delete their own deployments
-
-### Setting Up the First Admin
-
-After deploying, you'll need to manually promote the first admin user:
-
-1. **Login to the application** with GitHub OAuth
-2. **Access your database:**
-   - **Local:** Open `server/data/database.sqlite` with a SQLite browser
-   - **Render:** Use the Render shell or connect to your database
-3. **Run this SQL command:**
-   ```sql
-   UPDATE Users SET role = 'admin' WHERE githubId = 'YOUR_GITHUB_ID';
-   ```
-4. **Find your GitHub ID:**
-   - Visit: `https://api.github.com/users/YOUR_GITHUB_USERNAME`
-   - Use the `id` value (not the username)
-
-After this, admins can promote other users via the API endpoint:
-```bash
-POST /api/auth/admin/promote/:userId
-```
 
 ---
 
