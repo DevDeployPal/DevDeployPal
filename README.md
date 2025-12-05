@@ -7,7 +7,20 @@
 </p>
 
 <p align="center">
- NODE.JS, React, Express.Js, SQLite, Docker, GitHub OAuth
+ ##  Technologies Used
+
+- **Frontend:** React 19.0.0, React Router 7.1.1
+- **Backend:** Node.js 22.x, Express.js 4.21.2
+- **Database:** SQLite 3.47.2 with Sequelize ORM 6.37.5
+- **Authentication:** Passport.js with GitHub OAuth 2.0
+- **Security:** Helmet 8.1.0, express-rate-limit 8.2.1, express-validator 7.3.1
+- **Session Management:** express-session with connect-sqlite3
+- **AI Integration:** OpenAI API (optional)
+- **Testing:** Jest 29.7.0, Supertest 7.0.0
+- **CI/CD:** GitHub Actions with automated testing and deployment
+- **Deployment:** Docker, Render.com
+- **Dependency Management:** Dependabot
+
 </p>
 
 ---
@@ -80,20 +93,7 @@
     - `/api/deployments` - Get deployments (authenticated, users see own, admins see all)
     - `/api/deployments/:id` - Get, update, or delete specific deployment (owner or admin only)
     - `/api/admin/stats` - Get deployment statistics (admin only)
-    - `/api/admin/deployments/:id` - Delete any deployment (admin only) session management
--   **Database Layer:** SQLite with Sequelize ORM and Deployment model
--   **GitHub Service:** Integration with GitHub API to fetch repositories and Actions data
--   **AI Service:** OpenAI integration with fallback messages (optional API key)
--   **Dynamic Content Generation:** Random mood and fortune generators for variety
--   **CORS Configuration:** Environment-aware CORS settings for local and production
--   **API Endpoints:**
-    - `/api/auth/github` - GitHub OAuth login
-    - `/api/auth/github/callback` - OAuth callback handler
-    - `/api/auth/user` - Get current authenticated user
-    - `/api/auth/logout` - User logout
-    - `/api/deployments` - Fetch deployments with AI insights
-    - `/api/dashboard/mood` - Get code mood (legacy endpoint)
-    - `/api/dashboard/fortune` - Get fortune cookie (legacy endpoint)
+    - `/api/admin/deployments/:id` - Delete any deployment (admin only)
 
 ###  Testing & CI/CD
 -   **Jest Test Suite:** 7 passing tests for server functionality
@@ -105,12 +105,6 @@
 -   **Dependabot:** Automated weekly dependency updates for npm packages, GitHub Actions, and Docker images
 -   **Environment Variables:** Configurable deployment settings
 -   **Render Deployment:** `render.yaml` configuration for cloud deployment
-
-###  Testing & CI/CD
--   **Jest Test Suite:** 7 passing tests for server functionality
--   **Supertest Integration:** API endpoint testing
--   **GitHub Actions:** CI/CD pipeline with automated testing
--   **Test Coverage:** Server routes, authentication, and project endpoints
 
 ---
 
@@ -150,9 +144,6 @@ SESSION_SECRET=your_random_session_secret_here
 NODE_ENV=development
 PORT=5000
 
-# Optional: For AI-powered features
-OPENAI_API_KEY=your_openai_api_key_here
-```
 # Optional: For AI-powered features
 OPENAI_API_KEY=your_openai_api_key_here
 ```
@@ -210,13 +201,22 @@ The client will run on `http://localhost:3000`
 
 ##  Docker Deployment (Alternative)
 
-If you prefer using Docker:
+**Prerequisites:**
+- Docker Desktop installed and running
+- Environment variables configured in `.env` files (see step 3 above)
+
+**Important:** Docker is configured for production deployment only. For local development, use the standard setup above (npm start).
+
+If you want to test Docker locally:
 
 ```bash
+# Ensure Docker Desktop is running
 docker-compose up --build
 ```
 
-Make sure to configure your `.env` files before building!
+**Note:** Make sure all required environment variables are set in your `.env` files before building. Docker deployment requires:
+- Server `.env` with all OAuth credentials
+- Client `.env` with API configuration
 
 ---
 
@@ -239,12 +239,7 @@ The app is configured for deployment on Render.com:
 6. Add **GitHub Secret** for automatic deployment:
    - Go to repository Settings > Secrets and variables > Actions
    - Add `RENDER_DEPLOY_HOOK` with your Render deploy hook URL
-7. Deploy!UB_CLIENT_SECRET`
-   - `GITHUB_TOKEN`
-   - `SESSION_SECRET`
-   - `NODE_ENV=production`
-5. Update your **GitHub OAuth App callback URL** to: `https://your-app.onrender.com/api/auth/github/callback`
-6. Deploy!
+7. Deploy!
 
 ---
 
@@ -334,25 +329,33 @@ DevDeployPal/
 └── render.yaml                 # Render deployment config
 ```
 
----
-
-## Admin Management capabilties
-
-Admins have access to:
-- View all deployments from all users
-- Delete any deployment
-- View all registered users
-- Promote other users to admin
-- Access deployment statistics
-- Full CRUD operations on all resources
-
 Regular users can only:
 - View their own deployments
 - Create new deployments
 - Update their own deployments
 - Delete their own deployments
 
+### Setting Up the First Admin
+
+After deploying, you'll need to manually promote the first admin user:
+
+1. **Login to the application** with GitHub OAuth
+2. **Access your database:**
+   - **Local:** Open `server/data/database.sqlite` with a SQLite browser
+   - **Render:** Use the Render shell or connect to your database
+3. **Run this SQL command:**
+   ```sql
+   UPDATE Users SET role = 'admin' WHERE githubId = 'YOUR_GITHUB_ID';
+   ```
+4. **Find your GitHub ID:**
+   - Visit: `https://api.github.com/users/YOUR_GITHUB_USERNAME`
+   - Use the `id` value (not the username)
+
+After this, admins can promote other users via the API endpoint:
+```bash
+POST /api/auth/admin/promote/:userId
+```
 
 ---
 
-- Everyone loves pink and coding! 💖
+**Made with 💖 and lots of ☕ - Everyone loves pink and coding!**
