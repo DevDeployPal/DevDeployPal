@@ -7,8 +7,6 @@ const passport = require('passport');
 const { Sequelize } = require('sequelize');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
-const mongoSanitize = require('express-mongo-sanitize');
-const xss = require('xss-clean');
 require('dotenv').config();
 
 // Import services and routes
@@ -54,8 +52,6 @@ app.use(cors({
     optionsSuccessStatus: 200
 }));
 app.use(bodyParser.json({ limit: '10kb' })); // Limit body size to prevent DOS
-app.use(mongoSanitize()); // Sanitize data to prevent NoSQL injection
-app.use(xss()); // Prevent XSS attacks
 
 // Session configuration with SQLite store
 const sessionConfig = {
@@ -119,7 +115,7 @@ sequelize.authenticate()
 const githubService = new GitHubService(); // Fix capitalization
 
 // Dashboard API endpoints
-app.get('/api/deployments', async (req, res) => {
+app.get('/api/dashboard/deployments', async (req, res) => {
     try {
         // Get user ID if authenticated
         const userId = req.user ? req.user.id : null;
