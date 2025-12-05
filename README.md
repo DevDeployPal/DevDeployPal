@@ -336,26 +336,7 @@ DevDeployPal/
 
 ---
 
-## Admin Management
-
-The application supports role-based access control with two roles: user and admin.
-
-### Setting Up an Admin User
-
-By default, all users are created with the user role. To promote a user to admin:
-
-**Option 1: Direct Database Update**
-```sql
-UPDATE Users SET role = 'admin' WHERE githubId = 'YOUR_GITHUB_ID';
-```
-
-**Option 2: Using Admin API (requires existing admin)**
-```bash
-curl -X POST http://localhost:5000/api/auth/admin/promote/USER_ID \
-  -H "Cookie: connect.sid=ADMIN_SESSION_COOKIE"
-```
-
-### Admin Capabilities
+## Admin Management capabilties
 
 Admins have access to:
 - View all deployments from all users
