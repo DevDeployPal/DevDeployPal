@@ -1,4 +1,4 @@
-#  DevDeployPal 💁🏾‍♀️
+<h1 align="center">DevDeployPal 💁🏾‍♀️</h1>
 
 <p align="center">
   <strong>Your AI-powered deployment assistant with personality!</strong>
@@ -6,8 +6,9 @@
   Deploy projects with confidence, guided by smart automation, fun AI features, and a vibrant pink aesthetic.
 </p>
 
-<p align="center">
- ##  Technologies Used
+---
+
+##  Technologies Used
 
 - **Frontend:** React 19.0.0, React Router 7.1.1
 - **Backend:** Node.js 22.x, Express.js 4.21.2
@@ -328,6 +329,74 @@ DevDeployPal/
 ├── README.md                   # This file
 └── render.yaml                 # Render deployment config
 ```
+
+---
+
+##  Security Features (OWASP Top 10 Protection)
+
+DevDeployPal implements comprehensive security measures:
+
+- **A01:2021 – Broken Access Control**
+  - Role-based access control (RBAC) with user and admin roles
+  - Resource ownership validation
+  - Protected API endpoints with authentication middleware
+  
+- **A02:2021 – Cryptographic Failures**
+  - Secure session management with HttpOnly cookies
+  - Environment-based secure cookie configuration
+  - Encrypted OAuth tokens
+  
+- **A03:2021 – Injection**
+  - Input validation using express-validator
+  - Parameterized database queries with Sequelize ORM
+  - Request sanitization middleware
+  
+- **A04:2021 – Insecure Design**
+  - Security-first architecture with middleware layers
+  - Principle of least privilege implementation
+  - Secure OAuth 2.0 flow
+  
+- **A05:2021 – Security Misconfiguration**
+  - Helmet.js security headers (CSP, HSTS, X-Frame-Options)
+  - Environment-aware CORS configuration
+  - Disabled unnecessary features and error details in production
+  
+- **A06:2021 – Vulnerable and Outdated Components**
+  - Dependabot automated weekly dependency updates
+  - npm audit in CI/CD pipeline
+  - Regular security scanning
+  
+- **A07:2021 – Identification and Authentication Failures**
+  - GitHub OAuth 2.0 authentication
+  - Secure session management with SQLite store
+  - Failed authentication logging and monitoring
+  
+- **A08:2021 – Software and Data Integrity Failures**
+  - GitHub Actions with signed commits
+  - Dependency integrity checks
+  - Version-locked dependencies
+  
+- **A09:2021 – Security Logging and Monitoring Failures**
+  - Security event logging middleware
+  - Suspicious activity detection
+  - Failed authentication tracking
+  
+- **A10:2021 – Server-Side Request Forgery (SSRF)**
+  - Validated external API calls
+  - Rate limiting on all API endpoints (100 req/15min)
+  - Stricter rate limiting on authentication endpoints (10 req/15min)
+
+---
+
+##  Admin Management Capabilities
+
+Admins have access to:
+- View all deployments from all users
+- Delete any deployment
+- View all registered users
+- Promote other users to admin
+- Access deployment statistics
+- Full CRUD operations on all resources
 
 Regular users can only:
 - View their own deployments
